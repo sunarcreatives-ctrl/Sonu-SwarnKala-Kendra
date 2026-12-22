@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88" fill="none">
+  <defs>
+    <linearGradient id="silverTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E1E5EB"/>
+      <stop offset="100%" stop-color="#AEB6C2"/>
+    </linearGradient>
+    <linearGradient id="silverSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9C1CD"/>
+      <stop offset="100%" stop-color="#6F7887"/>
+    </linearGradient>
+    <linearGradient id="silverFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#87909E"/>
+      <stop offset="50%" stop-color="#D4DAE3"/>
+      <stop offset="100%" stop-color="#7B8492"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="76" rx="48" ry="7" fill="#475569" fill-opacity="0.14"/>
+  <!-- Bottom Left Bar -->
+  <polygon points="10,56 32,42 66,42 48,56" fill="url(#silverTop)" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polygon points="10,56 48,56 45,68 13,68" fill="url(#silverFront)"/>
+  <polygon points="48,56 66,42 63,54 45,68" fill="url(#silverSide)"/>
+  <!-- Bottom Right Bar -->
+  <polygon points="50,58 72,44 108,44 90,58" fill="url(#silverTop)" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polygon points="50,58 90,58 87,70 53,70" fill="url(#silverFront)"/>
+  <polygon points="90,58 108,44 105,56 87,70" fill="url(#silverSide)"/>
+  <!-- Top Bar -->
+  <polygon points="30,36 52,20 88,20 70,36" fill="url(#silverTop)" stroke="#FFFFFF" stroke-width="1"/>
+  <polygon points="30,36 70,36 67,48 33,48" fill="url(#silverFront)"/>
+  <polygon points="70,36 88,20 85,32 67,48" fill="url(#silverSide)"/>
+  <text x="58" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="bold" fill="#5B6472">999</text>
+</svg>
