@@ -16,6 +16,8 @@ export function BrandLogo({
       <img
         src={logoUrl}
         alt={`${storeName} logo`}
+        width={56}
+        height={56}
         className={`${dimension} rounded-full border border-gold/60 object-cover shadow-sm`}
       />
     );

@@ -45,7 +45,7 @@ export function CategoryStrip() {
             <div className="aspect-square w-full overflow-hidden rounded-xl border border-gold/25 bg-white">
               <ImageWithFallback
                 src={category.image_url}
-                fallbackSrc="/images/cat-gold-necklace.jpg"
+                fallbackSrc="/images/cat-gold-necklace.webp"
                 alt={category.name}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />

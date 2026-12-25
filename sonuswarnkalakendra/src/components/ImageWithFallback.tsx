@@ -8,9 +8,13 @@ interface ImageWithFallbackProps
 
 export function ImageWithFallback({
   src,
-  fallbackSrc = '/images/cat-gold-necklace.jpg',
+  fallbackSrc = '/images/cat-gold-necklace.webp',
   alt,
   className = '',
+  width,
+  height,
+  loading,
+  fetchPriority,
   ...rest
 }: ImageWithFallbackProps) {
   const [errored, setErrored] = useState(false);
@@ -22,6 +26,10 @@ export function ImageWithFallback({
       src={resolvedSrc}
       alt={alt}
       className={className}
+      width={width ?? 640}
+      height={height ?? 640}
+      loading={loading ?? 'lazy'}
+      fetchPriority={fetchPriority}
       onError={() => {
         if (!errored) setErrored(true);
       }}

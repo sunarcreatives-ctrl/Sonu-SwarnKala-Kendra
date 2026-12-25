@@ -240,7 +240,7 @@ export function AdminHomepageTab({ sections, onChanged }: AdminHomepageTabProps)
                   <div className="flex flex-wrap items-center gap-4">
                     <ImageWithFallback
                       src={draft.image_url}
-                      fallbackSrc="/images/hero-bridal.jpg"
+                      fallbackSrc="/images/hero-bridal.webp"
                       alt={draft.title}
                       className="h-24 w-40 rounded-2xl border border-gold/40 object-cover"
                     />

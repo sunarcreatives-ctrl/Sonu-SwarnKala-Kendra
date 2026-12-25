@@ -77,7 +77,7 @@ export function getSortedProductImages(product: ProductRecord): ProductImageReco
 
 export function getPrimaryProductImage(product: ProductRecord): string {
   const sorted = getSortedProductImages(product);
-  return sorted[0]?.image_url || '/images/cat-gold-necklace.jpg';
+  return sorted[0]?.image_url || '/images/cat-gold-necklace.webp';
 }
 
 export function formatTelHref(phoneNumber: string): string {

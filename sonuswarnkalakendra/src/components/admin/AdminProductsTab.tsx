@@ -87,6 +87,8 @@ export function AdminProductsTab({
   const [saving, setSaving] = useState(false);
   const [uploadingImg, setUploadingImg] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ProductRecord | null>(null);
+  const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(() => new Set());
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const filtered = useMemo(() => {
@@ -98,6 +100,26 @@ export function AdminProductsTab({
         .includes(q),
     );
   }, [products, search]);
+
+  const allFilteredSelected = filtered.length > 0 && filtered.every((product) => selectedProductIds.has(product.id));
+
+  const toggleProductSelection = (productId: string) => {
+    setSelectedProductIds((current) => {
+      const next = new Set(current);
+      if (next.has(productId)) next.delete(productId);
+      else next.add(productId);
+      return next;
+    });
+  };
+
+  const toggleFilteredSelection = () => {
+    setSelectedProductIds((current) => {
+      const next = new Set(current);
+      if (allFilteredSelected) filtered.forEach((product) => next.delete(product.id));
+      else filtered.forEach((product) => next.add(product.id));
+      return next;
+    });
+  };
 
   const openCreate = () => {
     setEditing({
@@ -344,12 +366,49 @@ export function AdminProductsTab({
 
       showToast('Product deleted', 'success', `${deleteTarget.name} has been removed.`);
       setDeleteTarget(null);
+      setSelectedProductIds((current) => {
+        const next = new Set(current);
+        next.delete(deleteTarget.id);
+        return next;
+      });
       await onChanged();
     } catch (err) {
       showToast(
         'Delete failed',
         'error',
         err instanceof Error ? err.message : 'Could not delete product.',
+      );
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleConfirmBulkDelete = async () => {
+    const ids = [...selectedProductIds];
+    if (ids.length === 0) return;
+    setDeleting(true);
+    try {
+      const supabase = getRequiredSupabaseClient();
+      const selectedProducts = products.filter((product) => ids.includes(product.id));
+      const storagePaths = selectedProducts.flatMap((product) =>
+        (product.product_images ?? [])
+          .map((image) => image.storage_path)
+          .filter((path): path is string => Boolean(path)),
+      );
+
+      const { error } = await supabase.from('products').delete().in('id', ids);
+      if (error) throw error;
+
+      await Promise.all(storagePaths.map((path) => deleteWebsiteMedia(path).catch(() => undefined)));
+      setSelectedProductIds(new Set());
+      setBulkDeleteOpen(false);
+      showToast('Products deleted', 'success', `${selectedProducts.length} product(s) removed.`);
+      await onChanged();
+    } catch (err) {
+      showToast(
+        'Bulk delete failed',
+        'error',
+        err instanceof Error ? err.message : 'Could not delete selected products.',
       );
     } finally {
       setDeleting(false);
@@ -804,10 +863,38 @@ export function AdminProductsTab({
 
       {/* Product Table */}
       <div className="glass-luxury-card overflow-hidden rounded-3xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/25 bg-white/60 px-4 py-3">
+          <div className="flex items-center gap-3 text-xs text-espresso/75">
+            <label className="inline-flex cursor-pointer items-center gap-2 font-semibold">
+              <input
+                type="checkbox"
+                checked={allFilteredSelected}
+                onChange={toggleFilteredSelection}
+                disabled={filtered.length === 0 || deleting}
+                aria-label="Select all filtered products"
+                className="h-4 w-4 accent-burgundy"
+              />
+              Select all shown
+            </label>
+            <span>{selectedProductIds.size} selected</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBulkDeleteOpen(true)}
+            disabled={selectedProductIds.size === 0 || deleting}
+            className="inline-flex items-center gap-2 rounded-full bg-red-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            Delete selected ({selectedProductIds.size})
+          </button>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-gold/35 bg-white/80 text-[11px] uppercase tracking-wider text-burgundy">
               <tr>
+                <th className="px-4 py-3">
+                  <span className="sr-only">Select</span>
+                </th>
                 <th className="px-4 py-3">Product</th>
                 <th className="px-4 py-3">Category / Metal</th>
                 <th className="px-4 py-3">Price</th>
@@ -818,7 +905,7 @@ export function AdminProductsTab({
             <tbody className="divide-y divide-gold/20">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-sm text-espresso/65">
+                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-espresso/65">
                     No products match your search.
                   </td>
                 </tr>
@@ -826,7 +913,17 @@ export function AdminProductsTab({
                 filtered.map((product) => {
                   const thumb = product.product_images?.[0]?.image_url;
                   return (
-                    <tr key={product.id} className="hover:bg-white/55">
+                    <tr key={product.id} className={selectedProductIds.has(product.id) ? 'bg-red-50/50 hover:bg-red-50' : 'hover:bg-white/55'}>
+                      <td className="px-4 py-3">
+                        <input
+                          type="checkbox"
+                          checked={selectedProductIds.has(product.id)}
+                          onChange={() => toggleProductSelection(product.id)}
+                          disabled={deleting}
+                          aria-label={`Select ${product.name}`}
+                          className="h-4 w-4 accent-burgundy"
+                        />
+                      </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           <ImageWithFallback
@@ -928,6 +1025,15 @@ export function AdminProductsTab({
           </table>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={bulkDeleteOpen}
+        title={`Delete ${selectedProductIds.size} selected product(s)?`}
+        message="This permanently deletes all selected products and their associated stored images. This action cannot be undone."
+        loading={deleting}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={() => void handleConfirmBulkDelete()}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

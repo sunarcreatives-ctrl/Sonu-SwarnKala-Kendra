@@ -53,7 +53,7 @@ export function ProductCard({ product }: { product: ProductRecord }) {
       >
         <ImageWithFallback
           src={imageUrl}
-          fallbackSrc="/images/cat-gold-necklace.jpg"
+          fallbackSrc="/images/cat-gold-necklace.webp"
           alt={product.name}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />

@@ -1,0 +1,36 @@
+# Sonu Swarnkala Kendra
+
+> Sonu Swarnkala Kendra is a jewellery showroom in Okdenganj Chauraha, Town Hall Road, Ballia, Uttar Pradesh 277001, India. The store offers gold jewellery, silver jewellery, certified diamond jewellery, gems and stones.
+
+## About
+
+Sonu Swarnkala Kendra focuses on tradition, elegance and trust. The showroom describes its offerings as BIS Hallmarked 22K Gold, Certified Diamond Jewellery and Pure Silver Jewellery.
+
+## Products and categories
+
+- Gold jewellery and 22K BIS Hallmarked gold jewellery
+- Silver and pure silver jewellery
+- Certified diamond jewellery
+- Gems and stones
+
+Browse the current catalogue at https://sonuswarnkalakendra.in/products. Category pages use the `/categories/{categorySlug}` route.
+
+## Website pages
+
+- Homepage: https://sonuswarnkalakendra.in/
+- All products: https://sonuswarnkalakendra.in/products
+- Gold and silver rates: https://sonuswarnkalakendra.in/gold-silver-rate
+- Shopping cart: https://sonuswarnkalakendra.in/cart
+
+## Contact
+
+- Phone: +91 7355571221
+- Phone: +91 7754062751
+- Email: sonuswarnkala.kendra@gmail.com
+- Address: Okdenganj Chauraha, Town Hall Road, Ballia, Uttar Pradesh 277001, India
+
+## Current information
+
+Product availability, designs, prices and metal rates may change. Refer to the official website or contact the showroom for current information.
+
+Official website: https://sonuswarnkalakendra.in/

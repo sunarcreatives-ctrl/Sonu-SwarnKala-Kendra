@@ -73,7 +73,7 @@ export function CartPage() {
                 >
                   <ImageWithFallback
                     src={item.imageUrl}
-                    fallbackSrc="/images/cat-gold-necklace.jpg"
+                    fallbackSrc="/images/cat-gold-necklace.webp"
                     alt={item.name}
                     className="h-full w-full object-cover"
                   />

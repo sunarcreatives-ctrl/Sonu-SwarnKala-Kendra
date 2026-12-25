@@ -253,8 +253,8 @@ export function HomePage() {
             <div className="grid grid-cols-1 items-center lg:grid-cols-12">
               <div className="h-72 sm:h-96 lg:col-span-5 lg:h-full">
                 <ImageWithFallback
-                  src={aboutSection?.image_url || '/images/cat-gold-necklace.jpg'}
-                  fallbackSrc="/images/cat-gold-necklace.jpg"
+                  src={aboutSection?.image_url || '/images/cat-gold-necklace.webp'}
+                  fallbackSrc="/images/cat-gold-necklace.webp"
                   alt={aboutSection?.title || 'About Sonu Swarn Kala Kendra'}
                   className="h-full w-full object-cover"
                 />

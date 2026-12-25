@@ -109,9 +109,13 @@ export function HeroBanner() {
           <div className="relative h-72 sm:h-96 lg:col-span-6 lg:h-[440px]">
             <div className="absolute inset-0 bg-gradient-to-t from-burgundy/20 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#FAF0DC] lg:via-transparent lg:to-transparent" />
             <ImageWithFallback
-              src={hero?.image_url || '/images/hero-bridal.jpg'}
-              fallbackSrc="/images/hero-bridal.jpg"
+              src={hero?.image_url || '/images/hero-bridal.webp'}
+              fallbackSrc="/images/hero-bridal.webp"
               alt={title}
+              width={1200}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
               className="h-full w-full object-cover object-center"
             />
           </div>

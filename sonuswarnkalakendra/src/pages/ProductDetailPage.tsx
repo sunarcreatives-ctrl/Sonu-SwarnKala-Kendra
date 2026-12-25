@@ -127,7 +127,7 @@ export function ProductDetailPage() {
   }
 
   const images = getSortedProductImages(product);
-  const activeImage = images[activeImageIndex]?.image_url || '/images/cat-gold-necklace.jpg';
+  const activeImage = images[activeImageIndex]?.image_url || '/images/cat-gold-necklace.webp';
   const currency = settings?.currency_symbol ?? '₹';
   const discount = calculateDiscountPercentage(product.original_price, product.selling_price);
   const whatsappUrl = buildProductWhatsAppUrl(product, settings);
@@ -175,7 +175,7 @@ export function ProductDetailPage() {
               )}
               <ImageWithFallback
                 src={activeImage}
-                fallbackSrc="/images/cat-gold-necklace.jpg"
+                fallbackSrc="/images/cat-gold-necklace.webp"
                 alt={product.name}
                 className="h-full w-full object-cover"
               />
@@ -196,7 +196,7 @@ export function ProductDetailPage() {
                   >
                     <ImageWithFallback
                       src={img.image_url}
-                      fallbackSrc="/images/cat-gold-necklace.jpg"
+                      fallbackSrc="/images/cat-gold-necklace.webp"
                       alt={img.alt_text || `${product.name} view ${idx + 1}`}
                       className="h-full w-full object-cover"
                     />
