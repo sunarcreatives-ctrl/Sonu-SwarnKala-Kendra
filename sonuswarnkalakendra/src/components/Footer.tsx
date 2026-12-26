@@ -27,7 +27,7 @@ export function Footer() {
 
   return (
     <footer className="mt-16 border-t-2 border-gold/60 bg-gradient-to-br from-[#6B111C] via-[#7A1622] to-[#46080F] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-none px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">

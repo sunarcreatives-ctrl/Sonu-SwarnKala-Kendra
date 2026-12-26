@@ -98,7 +98,7 @@ export function HomePage() {
   return (
     <div>
       {error && (
-        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-none px-4 pt-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
@@ -126,7 +126,7 @@ export function HomePage() {
       <CategoryStrip />
 
       {/* 5. Featured Jewellery */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-center gap-4 text-center">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold to-gold/60" />
           <h2 className="font-display text-2xl font-bold text-burgundy sm:text-3xl">
@@ -155,7 +155,7 @@ export function HomePage() {
       </section>
 
       {/* 6. All Products Showcase */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
@@ -222,7 +222,7 @@ export function HomePage() {
 
       {/* 8. Why Choose Us Strip */}
       {(!whySection || whySection.is_visible) && (
-        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-none px-4 py-6 sm:px-6 lg:px-8">
           <div className="glass-luxury-card rounded-3xl p-5 sm:p-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {pillars.map((pillar, idx) => (
@@ -248,7 +248,7 @@ export function HomePage() {
 
       {/* 7. About Our Shop */}
       {(!aboutSection || aboutSection.is_visible) && (
-        <section id="about" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <section id="about" className="mx-auto max-w-none px-4 py-10 sm:px-6 lg:px-8">
           <div className="glass-luxury-card overflow-hidden rounded-[2rem]">
             <div className="grid grid-cols-1 items-center lg:grid-cols-12">
               <div className="h-72 sm:h-96 lg:col-span-5 lg:h-full">
@@ -298,7 +298,7 @@ export function HomePage() {
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-none px-4 py-6 sm:px-6 lg:px-8">
         <h2 className="font-display text-2xl font-bold text-burgundy">
           Sonu Swarnkala Kendra: Gold, Silver, Gems &amp; Stones in Ballia
         </h2>
@@ -314,7 +314,7 @@ export function HomePage() {
       </section>
 
       {/* 9 & 10. Contact Information & Store Location */}
-      <section id="contact" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section id="contact" className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
         <div id="location" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Contact Card */}
           <div className="glass-luxury-card rounded-3xl p-6 sm:p-8 lg:col-span-6">

@@ -10,7 +10,7 @@ export function RatesPage() {
 
   return (
     <div className="pb-10">
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-none px-4 pt-8 sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-bold text-burgundy">
           Gold and Silver Rate in Ballia
         </h1>
@@ -20,7 +20,7 @@ export function RatesPage() {
         </p>
       </div>
       <MetalRateStrip />
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-none px-4 pt-6 sm:px-6 lg:px-8">
         <Link to="/products" className="btn-golden-glass px-6 py-2.5 text-sm">
           View Gold &amp; Silver Jewellery
         </Link>

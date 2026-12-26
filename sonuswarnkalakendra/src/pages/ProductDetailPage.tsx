@@ -90,7 +90,7 @@ export function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-none px-4 py-10 sm:px-6 lg:px-8">
         <div className="glass-luxury-card h-[480px] animate-pulse rounded-[2rem]" />
       </div>
     );
@@ -144,7 +144,7 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/products"

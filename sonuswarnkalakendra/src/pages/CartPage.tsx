@@ -24,7 +24,7 @@ export function CartPage() {
   const telHref = formatTelHref(settings?.phone_number || '+919876543210');
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-bold text-burgundy">

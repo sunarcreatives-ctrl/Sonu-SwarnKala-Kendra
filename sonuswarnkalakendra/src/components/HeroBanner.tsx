@@ -39,7 +39,7 @@ export function HeroBanner() {
   const phoneHref = formatTelHref(settings?.phone_number || '+919876543210');
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-none px-4 py-4 sm:px-6 lg:px-8">
       <div className="relative overflow-hidden rounded-[2rem] border border-gold/50 bg-gradient-to-br from-[#FFFDF8] via-[#FAF0DC] to-[#F3E1BE] shadow-luxury">
         {/* Decorative background glows */}
         <div

@@ -67,7 +67,7 @@ export function ProductsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6 lg:px-8">
       {/* Breadcrumb & Heading */}
       <div className="glass-luxury-card mb-8 rounded-3xl p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-espresso/70">

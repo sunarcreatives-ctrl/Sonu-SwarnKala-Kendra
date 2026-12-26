@@ -33,7 +33,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-gold/35 bg-cream/90 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-none items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo & Title */}
         <Link to="/" className="flex items-center gap-3">
           <BrandLogo logoUrl={settings?.logo_url} storeName={storeName} />
