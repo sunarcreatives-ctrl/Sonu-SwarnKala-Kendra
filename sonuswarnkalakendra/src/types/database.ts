@@ -79,6 +79,7 @@ export interface ProductRecord {
   category_id: string | null;
   metal_id: string | null;
   metal_type: string;
+  collection_type: 'ladies' | 'gents' | 'unisex';
   purity: string | null;
   weight_grams: number | null;
   weight_display: string | null;

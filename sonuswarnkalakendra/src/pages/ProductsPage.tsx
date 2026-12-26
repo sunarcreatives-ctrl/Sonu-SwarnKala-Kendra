@@ -9,6 +9,7 @@ type SortOption = 'featured' | 'price_asc' | 'price_desc' | 'newest';
 export function ProductsPage() {
   const { categorySlug } = useParams<{ categorySlug?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
+  const collection = searchParams.get('collection');
   const { products, categories, metals, loading } = useStoreData();
 
   const initialQuery = searchParams.get('q') ?? '';
@@ -25,6 +26,8 @@ export function ProductsPage() {
     const q = (searchParams.get('q') ?? query).trim().toLowerCase();
 
     const list = products.filter((p) => {
+      if (collection === 'ladies' && p.collection_type !== 'ladies') return false;
+      if (collection === 'gents' && p.collection_type !== 'gents') return false;
       if (categorySlug && p.category?.slug !== categorySlug) return false;
       if (selectedMetal !== 'all' && p.metal_type.toLowerCase() !== selectedMetal.toLowerCase()) {
         return false;
@@ -55,7 +58,7 @@ export function ProductsPage() {
       if (a.is_featured !== b.is_featured) return a.is_featured ? -1 : 1;
       return a.display_order - b.display_order;
     });
-  }, [products, categorySlug, selectedMetal, sortBy, searchParams, query]);
+  }, [products, categorySlug, collection, selectedMetal, sortBy, searchParams, query]);
 
   const handleSearchChange = (value: string) => {
     setQuery(value);
@@ -87,15 +90,22 @@ export function ProductsPage() {
         </div>
 
         <h1 className="mt-2 font-display text-3xl font-bold text-burgundy sm:text-4xl">
-          {activeCategory ? activeCategory.name : 'All Jewellery Collection'}
+          {activeCategory ? activeCategory.name : collection === 'ladies' ? 'Ladies Jewellery Collection' : collection === 'gents' ? 'Gents Jewellery Collection' : 'All Jewellery Collection'}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-espresso/75">
           {activeCategory?.description ||
             'Explore hallmarked gold, silver, diamond, and bridal ornaments from Sonu Swarn Kala Kendra, Ballia.'}
         </p>
 
-        {/* Category Pills */}
+        {/* Ladies / Gents collection selector */}
         <div className="mt-5 flex flex-wrap gap-2">
+          <Link to="/products?collection=ladies" className={`rounded-full px-4 py-2 text-xs font-semibold transition ${collection === 'ladies' ? 'btn-burgundy-glass' : 'glass-gold-pill text-espresso'}`}>Ladies Jewellery</Link>
+          <Link to="/products?collection=gents" className={`rounded-full px-4 py-2 text-xs font-semibold transition ${collection === 'gents' ? 'btn-burgundy-glass' : 'glass-gold-pill text-espresso'}`}>Gents Jewellery</Link>
+          <Link to="/products" className={`rounded-full px-4 py-2 text-xs font-semibold transition ${!collection ? 'btn-burgundy-glass' : 'glass-gold-pill text-espresso'}`}>All Jewellery</Link>
+        </div>
+
+        {/* Category Pills */}
+        <div className="mt-3 flex flex-wrap gap-2">
           <Link
             to="/products"
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${

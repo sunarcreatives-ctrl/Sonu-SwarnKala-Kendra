@@ -41,6 +41,7 @@ interface ProductFormState {
   category_id: string;
   metal_id: string;
   metal_type: string;
+  collection_type: 'ladies' | 'gents' | 'unisex';
   purity: string;
   weight_grams: string;
   weight_display: string;
@@ -61,6 +62,7 @@ const EMPTY_FORM: ProductFormState = {
   category_id: '',
   metal_id: '',
   metal_type: 'Gold',
+  collection_type: 'ladies',
   purity: '22K (916)',
   weight_grams: '',
   weight_display: '',
@@ -143,6 +145,7 @@ export function AdminProductsTab({
       category_id: product.category_id ?? '',
       metal_id: product.metal_id ?? '',
       metal_type: product.metal_type,
+      collection_type: product.collection_type ?? 'unisex',
       purity: product.purity ?? '',
       weight_grams: product.weight_grams !== null ? String(product.weight_grams) : '',
       weight_display: product.weight_display ?? '',
@@ -179,6 +182,7 @@ export function AdminProductsTab({
         category_id: editing.category_id || null,
         metal_id: editing.metal_id || null,
         metal_type: editing.metal_type.trim() || 'Gold',
+        collection_type: editing.collection_type,
         purity: editing.purity.trim() || null,
         weight_grams: editing.weight_grams ? Number(editing.weight_grams) : null,
         weight_display: editing.weight_display.trim() || null,
@@ -499,6 +503,19 @@ export function AdminProductsTab({
                     }
                     className="luxury-input font-mono text-xs"
                   />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-espresso">Jewellery Collection *</label>
+                  <select
+                    value={editing.collection_type}
+                    onChange={(e) => setEditing((prev) => prev ? { ...prev, collection_type: e.target.value as ProductFormState['collection_type'] } : null)}
+                    className="luxury-input"
+                  >
+                    <option value="ladies">Ladies Jewellery</option>
+                    <option value="gents">Gents Jewellery</option>
+                    <option value="unisex">Unisex Jewellery</option>
+                  </select>
                 </div>
 
                 <div>

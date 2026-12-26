@@ -60,6 +60,12 @@ export function Header() {
           <NavLink to="/products" className={navLinkClass}>
             <span>All Products</span>
           </NavLink>
+          <NavLink to="/products?collection=ladies" className={navLinkClass}>
+            <span>Ladies</span>
+          </NavLink>
+          <NavLink to="/products?collection=gents" className={navLinkClass}>
+            <span>Gents</span>
+          </NavLink>
 
           <div
             className="relative"
@@ -173,6 +179,12 @@ export function Header() {
               className="rounded-xl px-3.5 py-2 text-sm font-medium text-espresso hover:bg-gold/15"
             >
               All Products
+            </NavLink>
+            <NavLink to="/products?collection=ladies" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3.5 py-2 text-sm font-medium text-espresso hover:bg-gold/15">
+              Ladies Jewellery
+            </NavLink>
+            <NavLink to="/products?collection=gents" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3.5 py-2 text-sm font-medium text-espresso hover:bg-gold/15">
+              Gents Jewellery
             </NavLink>
             <NavLink
               to="/cart"
